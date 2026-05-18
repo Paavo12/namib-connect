@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "provider", "admin"] },
+        "isPaid": { "type": "boolean" },
+        "subscriptionExpires": { "type": "number" },
+        "phone": { "type": "string" },
+        "nationalId": { "type": "string" },
+        "physicalAddress": { "type": "string" },
+        "isKycVerified": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["uid", "email", "role", "isPaid", "createdAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Local service provider profile",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ownerId", "name", "category", "location", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A specific service offered by a business",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "duration": { "type": "number" }
+      },
+      "required": ["businessId", "name", "price", "duration"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A booking for a service",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "startTime": { "type": "number" },
+        "endTime": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["businessId", "clientId", "serviceId", "startTime", "endTime", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer feedback for a business",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["businessId", "authorId", "rating", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    },
+    "businesses": {
+      "schema": "Business",
+      "description": "Collection of business profiles"
+    },
+    "businesses/{businessId}/services": {
+      "schema": "Service",
+      "description": "Subcollection of services for a business"
+    },
+    "businesses/{businessId}/appointments": {
+      "schema": "Appointment",
+      "description": "Subcollection of appointments for a business"
+    },
+    "businesses/{businessId}/reviews": {
+      "schema": "Review",
+      "description": "Subcollection of reviews for a business"
+    }
+  }
+}

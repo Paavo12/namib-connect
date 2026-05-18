@@ -1,0 +1,10 @@
+{
+  "name": "NamibConnect",
+  "description": "Namibia's leading platform connecting local service providers with customers, featuring map-based search and appointment management.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
